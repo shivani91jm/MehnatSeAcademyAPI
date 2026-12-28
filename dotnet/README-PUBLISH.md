@@ -39,7 +39,7 @@ Bulk checkout currently rejects non-empty coupon codes because the supplied sche
 
 GitHub Actions creates self-contained published-linux-x64.zip and published-win-x64.zip artifacts. Download the required artifact from a successful workflow run and extract it to the application directory. Do not upload the source folder.
 
-Target host must support ASP.NET Core 10. IIS requires the .NET 10 Hosting Bundle. Linux requires a reverse proxy to Kestrel and a service definition.
+The publish project copies the existing PHP uploads into wwwroot/uploads and serves them at /api/uploads for the Flutter client. The deployed application must have write permission to wwwroot/uploads/ for new course, service, blog and lecture images.\n\nTarget host must support ASP.NET Core 10. IIS requires the .NET 10 Hosting Bundle. Linux requires a reverse proxy to Kestrel and a service definition.
 
 PowerShell:
 
