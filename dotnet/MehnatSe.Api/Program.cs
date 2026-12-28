@@ -18,6 +18,8 @@ var app = builder.Build();
 app.UseCors("MehnatSe");
 app.UseDefaultFiles();
 app.UseStaticFiles();
+// The Flutter API base URL includes /api, so keep media paths available under /api/uploads as well.
+app.UseStaticFiles(new StaticFileOptions { RequestPath = "/api" });
 
 var configured = builder.Configuration.GetConnectionString("MehnatSe");
 if (string.IsNullOrWhiteSpace(configured))
