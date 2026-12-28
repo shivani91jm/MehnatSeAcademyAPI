@@ -29,6 +29,7 @@ static class IntegrationEndpoints
     private static async Task<IResult> CreateOrder(HttpContext ctx,IConfiguration cfg,IHttpClientFactory factory)
     {
         using var j=await Body(ctx.Request);var uid=Db.I(j.RootElement,"user_id");var cid=Db.I(j.RootElement,"course_id");
+        var auth=await AuthEndpoints.RequireUser(ctx,cfg);if(auth is null||auth.Value.Id!=uid)return Results.Json(new{success=false,message="Unauthorized"},statusCode:401);
         if(uid<=0||cid<=0)return Results.BadRequest(new{success=false,message="Invalid user or course"});
         try{
             var key=Required(cfg,"Razorpay:KeyId","RAZORPAY_KEY_ID");var secret=Required(cfg,"Razorpay:KeySecret","RAZORPAY_KEY_SECRET");
@@ -51,6 +52,7 @@ static class IntegrationEndpoints
     private static async Task<IResult> VerifyPayment(HttpContext ctx,IConfiguration cfg,IHttpClientFactory factory)
     {
         using var j=await Body(ctx.Request);var uid=Db.I(j.RootElement,"user_id");var cid=Db.I(j.RootElement,"course_id");
+        var auth=await AuthEndpoints.RequireUser(ctx,cfg);if(auth is null||auth.Value.Id!=uid)return Results.Json(new{success=false,message="Unauthorized"},statusCode:401);
         var order=Db.S(j.RootElement,"order_id");var payment=Db.S(j.RootElement,"payment_id");var signature=Db.S(j.RootElement,"signature");var status=Db.S(j.RootElement,"status");
         if(uid<=0||cid<=0||order.Length==0||status.Length==0)return Results.BadRequest(new{success=false,message="Required fields missing"});
         try{
@@ -163,7 +165,7 @@ static class IntegrationEndpoints
             await using var db=await Db.OpenAsync();await using var active=new SqlCommand("SELECT TOP 1 id FROM dbo.live_recordings WHERE room_name=@r AND status IN(N'recording',N'processing')",db);Db.Add(active,"@r",room);var activeId=await active.ExecuteScalarAsync();if(activeId is not null)return Results.Conflict(new{success=false,message="A recording is already active for this room",recording_id=activeId});
             var file=$"recordings/{room}/{room}-{{time}}.mp4";var hlsFolder=$"recordings/{room}/hls/";var playlist=hlsFolder+room+".m3u8";var live=hlsFolder+room+"-live.m3u8";var baseUrl=publicBase.TrimEnd('/');
             var token=LiveKitJwt(lkKey,lkSecret,"mehnatse-egress-"+uid,"MehnatSe Egress",new{roomRecord=true},3600);
-            var payload=new{room_name=room,layout="speaker",preset="H264_720P_30",outputs=new object[]{new{file=new{file_type="MP4",filepath=file,disable_manifest=false}},new{segments=new{filename_prefix=hlsFolder+room,playlist_name=playlist,live_playlist_name=live,segment_duration=2}}},storage=new{s3=new{access_key=r2Key,secret=r2Secret,region="auto",bucket,endpoint,force_path_style=true}}};
+            var payload=new{room_name=room,template=new{layout="speaker"},preset="H264_720P_30",outputs=new object[]{new{file=new{file_type="MP4",filepath=file,disable_manifest=false}},new{segments=new{filename_prefix=hlsFolder+room,playlist_name=playlist,live_playlist_name=live,segment_duration=2}}},storage=new{s3=new{access_key=r2Key,secret=r2Secret,region="auto",bucket,endpoint,force_path_style=true}}};
             var client=factory.CreateClient();client.DefaultRequestHeaders.Authorization=new AuthenticationHeaderValue("Bearer",token);
             var response=await client.PostAsJsonAsync(lkUrl+"/twirp/livekit.Egress/StartEgress",payload);var body=await response.Content.ReadAsStringAsync();if(!response.IsSuccessStatusCode)return Results.Json(new{success=false,message="LiveKit Egress start failed",http_code=(int)response.StatusCode,livekit_response=body},statusCode:502);
             using var result=JsonDocument.Parse(body);var egress=result.RootElement.GetProperty("egress_id").GetString()??throw new InvalidOperationException("LiveKit did not return egress_id");
