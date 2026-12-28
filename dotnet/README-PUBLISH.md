@@ -6,7 +6,8 @@ This branch contains the .NET 10 API replacement. Existing /api/...php route nam
 
 1. Import the converted MehnatSe_SQLServer.sql schema.
 2. Run dotnet/sqlserver/002_bulk_orders.sql once for bulk cart checkout.
-3. Set the SQL Server connection string privately on the host.
+3. Run dotnet/sqlserver/003_admin_password_hash.sql once if the legacy admin login endpoint is used.
+4. Set the SQL Server connection string privately on the host.
 
 appsettings.json contains the server/database/user template but no working password. Replace SET_NEW_PASSWORD_IN_HOSTING_PANEL in private server configuration or set ConnectionStrings__MehnatSe. Never commit passwords.
 
