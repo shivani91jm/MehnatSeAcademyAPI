@@ -27,9 +27,9 @@ require_once __DIR__ . "/../db.php";
 
 
 
-$LIVEKIT_API_KEY = "APIhfnENMTyh8r4";
+$LIVEKIT_API_KEY = (getenv("LIVEKIT_API_KEY") ?: "");
 
-$LIVEKIT_API_SECRET = "gjwwNbvmLMOtNjRz8vEB3GFIFU44KwutexLX38xZg8U";
+$LIVEKIT_API_SECRET = (getenv("LIVEKIT_API_SECRET") ?: "");
 
 
 
