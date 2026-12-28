@@ -1,25 +1,61 @@
+
 <?php
 
-header("Content-Type: application/json");
-header("Access-Control-Allow-Origin: *");
-header("Access-Control-Allow-Methods: POST, OPTIONS");
-header("Access-Control-Allow-Headers: Content-Type, Authorization");
+// ==================================================
+// CORS CONFIGURATION - MUST BE FIRST
+// ==================================================
 
-if ($_SERVER['REQUEST_METHOD'] === 'OPTIONS') {
-    http_response_code(200);
+$allowedOrigins = [
+    "https://www.mehnatse.com",
+    "https://mehnatse.com"
+];
+
+$origin = $_SERVER["HTTP_ORIGIN"] ?? "";
+
+if (in_array($origin, $allowedOrigins, true)) {
+    header("Access-Control-Allow-Origin: " . $origin);
+    header("Vary: Origin");
+}
+
+header("Access-Control-Allow-Methods: POST, OPTIONS");
+header("Access-Control-Allow-Headers: Content-Type, Authorization, Accept");
+header("Access-Control-Max-Age: 86400");
+header("Content-Type: application/json; charset=UTF-8");
+
+// Handle browser preflight BEFORE database connection
+if ($_SERVER["REQUEST_METHOD"] === "OPTIONS") {
+    http_response_code(204);
     exit;
 }
 
-require_once "../db.php";
+// Allow only POST for login
+if ($_SERVER["REQUEST_METHOD"] !== "POST") {
+    http_response_code(405);
+
+    echo json_encode([
+        "success" => false,
+        "message" => "Method not allowed"
+    ]);
+
+    exit;
+}
 
 // ==================================================
-// CONFIG
+// DATABASE CONNECTION
 // ==================================================
 
+require_once __DIR__ . "/../db.php";
+
+// ==================================================
+// JWT CONFIGURATION
+// ==================================================
+
+// IMPORTANT: Replace this placeholder with a long,
+// random secret stored securely on the server.
 $JWT_SECRET = "CHANGE_THIS_TO_A_LONG_RANDOM_SECRET_KEY_123456";
 
 // ==================================================
-// REQUEST DATA
+// READ REQUEST DATA
 // ==================================================
 
 $data = [];
@@ -28,7 +64,12 @@ $contentType = $_SERVER["CONTENT_TYPE"] ?? "";
 
 if (stripos($contentType, "application/json") !== false) {
 
-    $data = json_decode(file_get_contents("php://input"), true) ?? [];
+    $rawInput = file_get_contents("php://input");
+    $decoded = json_decode($rawInput, true);
+
+    if (is_array($decoded)) {
+        $data = $decoded;
+    }
 
 } else {
 
@@ -36,7 +77,7 @@ if (stripos($contentType, "application/json") !== false) {
 }
 
 // ==================================================
-// INPUT
+// VALIDATE INPUT
 // ==================================================
 
 $identifier = trim($data["identifier"] ?? "");
@@ -87,10 +128,21 @@ if (!$stmt) {
 
 $stmt->bind_param("ss", $identifier, $identifier);
 
-$stmt->execute();
+if (!$stmt->execute()) {
+
+    $stmt->close();
+
+    http_response_code(500);
+
+    echo json_encode([
+        "success" => false,
+        "message" => "Login query failed"
+    ]);
+
+    exit;
+}
 
 $result = $stmt->get_result();
-
 $user = $result->fetch_assoc();
 
 $stmt->close();
@@ -184,7 +236,9 @@ try {
 
     $stmt->bind_param("i", $userId);
 
-    $stmt->execute();
+    if (!$stmt->execute()) {
+        throw new Exception("Failed to read session");
+    }
 
     $currentUser = $stmt->get_result()->fetch_assoc();
 
@@ -194,7 +248,6 @@ try {
         throw new Exception("Account unavailable");
     }
 
-    // Read current role from locked database row
     $userType = $currentUser["user_type"] ?? "student";
 
     if (!in_array($userType, ["student", "teacher"], true)) {
@@ -216,15 +269,19 @@ try {
 
     $stmt->bind_param("ii", $newSessionVersion, $userId);
 
-    $stmt->execute();
+    if (!$stmt->execute()) {
+        throw new Exception("Session update failed");
+    }
 
     $stmt->close();
 
     $conn->commit();
 
-} catch (Exception $e) {
+} catch (Throwable $e) {
 
     $conn->rollback();
+
+    error_log("Login transaction error: " . $e->getMessage());
 
     http_response_code(500);
 
@@ -237,12 +294,12 @@ try {
 }
 
 // ==================================================
-// JWT TOKEN
+// JWT TOKEN GENERATION
 // ==================================================
 
-$header = [
+$jwtHeader = [
     "alg" => "HS256",
-    "typ" => "SESSION"
+    "typ" => "JWT"
 ];
 
 $payload = [
@@ -261,9 +318,13 @@ function base64UrlEncode($data)
     );
 }
 
-$headerEncoded = base64UrlEncode(json_encode($header));
+$headerEncoded = base64UrlEncode(
+    json_encode($jwtHeader)
+);
 
-$payloadEncoded = base64UrlEncode(json_encode($payload));
+$payloadEncoded = base64UrlEncode(
+    json_encode($payload)
+);
 
 $signature = hash_hmac(
     "sha256",
@@ -288,7 +349,6 @@ http_response_code(200);
 echo json_encode([
     "success" => true,
     "message" => "Login successful",
-
     "token" => $token,
 
     "user" => [
