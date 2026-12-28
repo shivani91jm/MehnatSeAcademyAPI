@@ -45,9 +45,9 @@ if (!isset($conn) || !($conn instanceof mysqli)) {
 // ==================================================
 
 
-$LIVEKIT_API_KEY = "APIhfnENMTyh8r4";
+$LIVEKIT_API_KEY = (getenv("LIVEKIT_API_KEY") ?: "");
 
-$LIVEKIT_API_SECRET = "gjwwNbvmLMOtNjRz8vEB3GFIFU44KwutexLX38xZg8U";
+$LIVEKIT_API_SECRET = (getenv("LIVEKIT_API_SECRET") ?: "");
 
 
 
@@ -59,9 +59,9 @@ $LIVEKIT_URL = "https://mehnatse-95tntgg0.livekit.cloud";
 // CLOUDFLARE R2 CONFIG
 // ==================================================
 
-$R2_ACCESS_KEY = "abd4e4646661ea2147e0d46a3a12a1ba";
+$R2_ACCESS_KEY = (getenv("R2_ACCESS_KEY") ?: "");
 
-$R2_SECRET_KEY = "bbbafab6482bd4d900ecaba60d7b29b6c274d752c03e1e013eeb99c6f67b2070";
+$R2_SECRET_KEY = (getenv("R2_SECRET_KEY") ?: "");
 
 $R2_BUCKET =  "mehnat-bucket";
 
