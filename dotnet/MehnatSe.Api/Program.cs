@@ -46,6 +46,6 @@ app.MapGet("/api/health", async () =>
 AuthEndpoints.Map(app, builder.Configuration);
 CourseEndpoints.Map(app, builder.Configuration);
 ContentEndpoints.Map(app);
-IntegrationEndpoints.Map(app, builder.Configuration, builder.Services.BuildServiceProvider().GetRequiredService<IHttpClientFactory>());
+IntegrationEndpoints.Map(app, builder.Configuration, app.Services.GetRequiredService<IHttpClientFactory>());
 
 app.Run();
