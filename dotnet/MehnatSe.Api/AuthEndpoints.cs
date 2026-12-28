@@ -151,7 +151,7 @@ static class AuthEndpoints
 
     public static async Task<(int Id, string Role)?> RequireUser(HttpContext ctx, IConfiguration config)
     {
-        var header = ctx.Request.Headers.Authorization.ToString();
+        var header = ctx.Request.Headers["Authorization"].ToString();
         if (!header.StartsWith("Bearer ", StringComparison.OrdinalIgnoreCase)) return null;
         var parts = header[7..].Split('.');
         if (parts.Length != 3) return null;
