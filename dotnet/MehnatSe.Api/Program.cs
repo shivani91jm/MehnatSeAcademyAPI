@@ -1,7 +1,6 @@
 using System.Security.Cryptography;
 using System.Text;
 using System.Text.Json;
-using BCrypt.Net;
 using MySqlConnector;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -12,10 +11,15 @@ builder.Services.AddCors(options => options.AddPolicy("MehnatSe", policy =>
 var app = builder.Build();
 app.UseCors("MehnatSe");
 
-string? connectionString = builder.Configuration.GetConnectionString("MehnatSe")
-    ?? Environment.GetEnvironmentVariable("MEHNATSE_DB_CONNECTION");
-string? jwtSecret = builder.Configuration["Jwt:Secret"]
-    ?? Environment.GetEnvironmentVariable("MEHNATSE_JWT_SECRET");
+var configuredConnectionString = builder.Configuration.GetConnectionString("MehnatSe");
+string? connectionString = !string.IsNullOrWhiteSpace(configuredConnectionString)
+    ? configuredConnectionString
+    : Environment.GetEnvironmentVariable("MEHNATSE_DB_CONNECTION");
+
+var configuredJwtSecret = builder.Configuration["Jwt:Secret"];
+string? jwtSecret = !string.IsNullOrWhiteSpace(configuredJwtSecret)
+    ? configuredJwtSecret
+    : Environment.GetEnvironmentVariable("MEHNATSE_JWT_SECRET");
 
 MySqlConnection OpenDb()
 {
@@ -107,7 +111,7 @@ app.MapPost("/api/auth/register.php", (RegisterRequest request) =>
             if (check.ExecuteScalar() is not null)
                 return Results.Conflict(new { success = false, message = "Email or mobile already registered" });
         }
-        var hash = BCrypt.HashPassword(request.Password);
+        var hash = BCrypt.Net.BCrypt.HashPassword(request.Password);
         using var insert = new MySqlCommand(@"INSERT INTO userregister(name,email,mobile,password,status,session_version,user_type)
             VALUES(@name,@email,@mobile,@password,1,1,'student'); SELECT LAST_INSERT_ID();", db);
         insert.Parameters.AddWithValue("@name", request.Name.Trim());
@@ -151,7 +155,7 @@ app.MapPost("/api/auth/userlogin.php", (LoginRequest request) =>
         var userType = reader["user_type"]?.ToString() ?? "student";
         reader.Close();
         if (status != 1) return Results.Json(new { success = false, message = "Your account is inactive" }, statusCode: 403);
-        if (!BCrypt.Verify(request.Password!, passwordHash))
+        if (!BCrypt.Net.BCrypt.Verify(request.Password!, passwordHash))
             return Results.Json(new { success = false, message = "Invalid email/mobile or password" }, statusCode: 401);
         using var update = new MySqlCommand("UPDATE userregister SET session_version=session_version+1 WHERE id=@id AND status=1", db);
         update.Parameters.AddWithValue("@id", id);
