@@ -1,6 +1,6 @@
 <?php
 
-$JWT_SECRET = "CHANGE_THIS_TO_A_LONG_RANDOM_SECRET_KEY_123456";
+$JWT_SECRET = (getenv("MEHNATSE_JWT_SECRET") ?: "");
 
 
 function base64UrlDecode($data)
