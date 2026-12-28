@@ -90,7 +90,7 @@ static class ContentEndpoints
     private static void AddBlogParams(SqlCommand cmd,IFormCollection f,string title,string author,string? image,string? banner)
     {
         Db.Add(cmd,"@t",title);Db.Add(cmd,"@a",author);Db.Add(cmd,"@i",image);Db.Add(cmd,"@b",banner);Db.Add(cmd,"@badge",f["badge"].ToString());Db.Add(cmd,"@short",f["short_description"].ToString());Db.Add(cmd,"@full",f["full_description"].ToString());
-        Db.Add(cmd,"@date",DateTime.TryParse(f["published_date"],out var date)?date.Date:DateTime.UtcNow.Date);Db.Add(cmd,"@mt",f["meta_title"].ToString());Db.Add(cmd,"@mk",f["meta_keywords"].ToString());Db.Add(cmd,"@md",f["meta_description"].ToString());Db.Add(cmd,"@url",f["canonical_url"].ToString());Db.Add(cmd,"@robots",string.IsNullOrWhiteSpace(f["meta_robots"])? "index, follow":f["meta_robots"].ToString());
+        Db.Add(cmd,"@date",DateTime.TryParse(f["published_date"].ToString(),out var date)?date.Date:DateTime.UtcNow.Date);Db.Add(cmd,"@mt",f["meta_title"].ToString());Db.Add(cmd,"@mk",f["meta_keywords"].ToString());Db.Add(cmd,"@md",f["meta_description"].ToString());Db.Add(cmd,"@url",f["canonical_url"].ToString());Db.Add(cmd,"@robots",string.IsNullOrWhiteSpace(f["meta_robots"])? "index, follow":f["meta_robots"].ToString());
     }
     private static async Task<IResult> DeleteBlog(HttpRequest request)
     {
