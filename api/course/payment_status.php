@@ -82,7 +82,7 @@ if ($status === "success") {
     Razorpay secret ko yahan apne actual secret se replace karein.
     */
 
-    $razorpay_secret = "YuDYsPm2FoNZ7UwhyHzsZeV0";
+    $razorpay_secret = (getenv("RAZORPAY_KEY_SECRET") ?: "");
 
     $generated_signature = hash_hmac(
         'sha256',
