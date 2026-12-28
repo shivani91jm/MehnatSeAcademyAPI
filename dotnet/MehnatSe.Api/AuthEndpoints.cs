@@ -59,9 +59,7 @@ static class AuthEndpoints
             var row = await Db.Row(cmd);
             if (row is null) return Results.Ok(new { status = false, message = "User not found", data = Array.Empty<object>() });
             var stored = Convert.ToString(row["password"]) ?? "";
-            var valid = stored.StartsWith("$2", StringComparison.Ordinal)
-                ? BCrypt.Net.BCrypt.Verify(password, stored)
-                : CryptographicOperations.FixedTimeEquals(Encoding.UTF8.GetBytes(password), Encoding.UTF8.GetBytes(stored));
+            var valid = stored.StartsWith("$2", StringComparison.Ordinal) && BCrypt.Net.BCrypt.Verify(password, stored);
             if (!valid) return Results.Ok(new { status = false, message = "Invalid password", data = Array.Empty<object>() });
             return Results.Ok(new { status = true, message = "Login successful", data = new { id = row["id"], email = row["email"] } });
         }
