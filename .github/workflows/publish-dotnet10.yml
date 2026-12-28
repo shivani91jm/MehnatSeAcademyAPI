@@ -1,4 +1,5 @@
 name: Publish .NET 10 API
+# Produces self-contained Linux and Windows deployment ZIPs after a successful Release build.
 
 on:
   push:
