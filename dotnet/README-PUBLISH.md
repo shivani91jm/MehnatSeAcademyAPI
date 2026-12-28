@@ -13,8 +13,13 @@ GitHub Actions creates two self-contained packages:
 Download these from the workflow run's Artifacts section. Extract the ZIP contents as the deployed application directory. Do not upload the source project folder.
 
 ## Required environment variables
-- MEHNATSE_DB_CONNECTION: MySQL connection string for the migrated database host.
+- MEHNATSE_DB_CONNECTION: MySQL connection string for the migrated database host. The app also supports the standard ASP.NET setting `ConnectionStrings__MehnatSe`.
 - MEHNATSE_JWT_SECRET: at least 32 random bytes, kept private and consistent across API instances.
+
+Example connection-string format (replace every placeholder on the hosting dashboard; never commit real credentials):
+`Server=YOUR_DB_HOST;Port=3306;Database=YOUR_DATABASE;User ID=YOUR_DB_USER;Password=YOUR_NEW_DB_PASSWORD;Character Set=utf8mb4;`
+
+**InfinityFree limitation:** the previously supplied InfinityFree free-plan MySQL host does not accept external connections. This connection string must point to the new MySQL host that allows remote connections. Do not use the InfinityFree host from an external .NET server.
 
 The target host must support ASP.NET Core 10. For IIS, install the .NET 10 Hosting Bundle. For Linux, configure a reverse proxy (such as Nginx) to the Kestrel process and run the app as a service.
 
