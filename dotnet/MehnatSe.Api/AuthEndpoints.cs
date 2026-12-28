@@ -8,6 +8,7 @@ static class AuthEndpoints
     {
         app.MapPost("/api/auth/register.php", Register);
         app.MapPost("/api/auth/userlogin.php", Login);
+        app.MapPost("/api/login.php", Login);
         app.MapPost("/api/auth/userlogout.php", async (HttpContext ctx) =>
         {
             var user = await RequireUser(ctx, config);
