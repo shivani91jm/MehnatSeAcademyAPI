@@ -10,7 +10,7 @@ static class AuthEndpoints
     {
         app.MapPost("/api/auth/register.php", Register);
         app.MapPost("/api/auth/userlogin.php", Login);
-        app.MapPost("/api/login.php", Login);
+        app.MapPost("/api/login.php", AdminLogin);
         app.MapPost("/api/auth/userlogout.php", async (HttpContext ctx) =>
         {
             var user = await RequireUser(ctx, config);
@@ -32,6 +32,40 @@ static class AuthEndpoints
             return row is null ? Results.NotFound(new { success = false, message = "User not found" })
                 : Results.Ok(new { success = true, message = "Profile loaded", user = row });
         });
+    }
+
+    private static async Task<IResult> AdminLogin(HttpRequest request)
+    {
+        string email, password;
+        if (request.HasFormContentType)
+        {
+            var form = await request.ReadFormAsync();
+            email = form["email"].ToString().Trim();
+            password = form["password"].ToString();
+        }
+        else
+        {
+            using var json = await Db.Json(request);
+            email = Db.S(json.RootElement, "email").Trim();
+            password = Db.S(json.RootElement, "password");
+        }
+        if (email.Length == 0 || password.Length == 0)
+            return Results.Ok(new { status = false, message = "Email and Password are required", data = Array.Empty<object>() });
+        try
+        {
+            await using var db = await Db.OpenAsync();
+            await using var cmd = new SqlCommand("SELECT TOP (1) id,email,password FROM dbo.login WHERE email=@email", db);
+            Db.Add(cmd, "@email", email);
+            var row = await Db.Row(cmd);
+            if (row is null) return Results.Ok(new { status = false, message = "User not found", data = Array.Empty<object>() });
+            var stored = Convert.ToString(row["password"]) ?? "";
+            var valid = stored.StartsWith("$2", StringComparison.Ordinal)
+                ? BCrypt.Net.BCrypt.Verify(password, stored)
+                : CryptographicOperations.FixedTimeEquals(Encoding.UTF8.GetBytes(password), Encoding.UTF8.GetBytes(stored));
+            if (!valid) return Results.Ok(new { status = false, message = "Invalid password", data = Array.Empty<object>() });
+            return Results.Ok(new { status = true, message = "Login successful", data = new { id = row["id"], email = row["email"] } });
+        }
+        catch (Exception ex) { return Db.Error(Db.Logger!, ex, "Admin login failed"); }
     }
 
     private static async Task<IResult> Register(HttpRequest request, IConfiguration config)
