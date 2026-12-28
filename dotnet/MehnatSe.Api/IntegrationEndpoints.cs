@@ -146,7 +146,7 @@ static class IntegrationEndpoints
         try{var key=Required(cfg,"LiveKit:ApiKey","LIVEKIT_API_KEY");var secret=Required(cfg,"LiveKit:ApiSecret","LIVEKIT_API_SECRET");var url=Required(cfg,"LiveKit:Url","LIVEKIT_URL");
             await using var db=await Db.OpenAsync();await using var cmd=new SqlCommand("SELECT TOP 1 id,name,email,status,user_type FROM dbo.userregister WHERE id=@id",db);Db.Add(cmd,"@id",uid);var user=await Db.Row(cmd);
             if(user is null)return Results.NotFound(new{success=false,message="User not found"});if(Convert.ToInt32(user["status"])!=1)return Results.Json(new{success=false,message="Your account is inactive"},statusCode:403);
-            var token=LiveKitJwt(key,secret,"user_"+uid,Convert.ToString(user["name"])??"Student",new{roomJoin=true,room,canPublish=true,canSubscribe=true,canPublishData=true},7200);
+            var token=LiveKitJwt(key,secret,"user_"+uid,Convert.ToString(user["name"])??"Student",new{roomJoin=true,room,canPublish=string.Equals(Convert.ToString(user["user_type"]),"teacher",StringComparison.OrdinalIgnoreCase),canSubscribe=true,canPublishData=true},7200);
             return Results.Ok(new{success=true,message="LiveKit token generated",token,livekit_url=url,room_name=room,user=new{id=uid,name=user["name"],email=user["email"]},expires_at=DateTimeOffset.UtcNow.AddHours(2).ToUnixTimeSeconds()});
         }catch(Exception ex){return Db.Error(Db.Logger!,ex,"LiveKit token failed");}
     }
