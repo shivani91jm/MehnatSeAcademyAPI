@@ -141,11 +141,11 @@ app.MapPost("/api/auth/userlogin.php", (LoginRequest request) =>
         cmd.Parameters.AddWithValue("@identifier", identifier);
         using var reader = cmd.ExecuteReader();
         if (!reader.Read()) return Results.Json(new { success = false, message = "Invalid email/mobile or password" }, statusCode: 401);
-        var id = reader.GetInt32("id");
-        var name = reader.GetString("name");
-        var email = reader.GetString("email");
-        var mobile = reader.GetString("mobile");
-        var passwordHash = reader.GetString("password");
+        var id = reader.GetInt32(reader.GetOrdinal("id"));
+        var name = reader.GetString(reader.GetOrdinal("name"));
+        var email = reader.GetString(reader.GetOrdinal("email"));
+        var mobile = reader.GetString(reader.GetOrdinal("mobile"));
+        var passwordHash = reader.GetString(reader.GetOrdinal("password"));
         var status = Convert.ToInt32(reader["status"]);
         var sessionVersion = Convert.ToInt32(reader["session_version"]);
         var userType = reader["user_type"]?.ToString() ?? "student";
