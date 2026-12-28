@@ -1,4 +1,6 @@
-Add missing SQL transaction namespace
+using Microsoft.Data.SqlClient;
+using System.Data;
+using System.Security.Cryptography;
 using System.Text;
 using System.Text.Json;
 
