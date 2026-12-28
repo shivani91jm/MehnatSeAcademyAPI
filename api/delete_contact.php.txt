@@ -1,0 +1,46 @@
+<?php
+include 'db.php';
+
+header("Access-Control-Allow-Origin: *");
+header("Access-Control-Allow-Methods: POST");
+header("Content-Type: application/json");
+
+error_reporting(E_ALL);
+ini_set('display_errors', 1);
+
+function response($status, $message) {
+    echo json_encode([
+        "status" => $status,
+        "message" => $message
+    ]);
+    exit;
+}
+
+// Check ID
+if (!isset($_POST['id']) || empty($_POST['id'])) {
+    response(false, "ID required");
+}
+
+$id = intval($_POST['id']);
+
+// Delete query
+$stmt = $conn->prepare("DELETE FROM contact_messages WHERE id=?");
+
+if (!$stmt) {
+    response(false, $conn->error);
+}
+
+$stmt->bind_param("i", $id);
+
+if ($stmt->execute()) {
+
+    if ($stmt->affected_rows > 0) {
+        response(true, "Contact deleted successfully");
+    } else {
+        response(false, "Record not found");
+    }
+
+} else {
+    response(false, $stmt->error);
+}
+?>

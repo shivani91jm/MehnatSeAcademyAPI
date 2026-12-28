@@ -1,0 +1,115 @@
+[22-Mar-2026 17:19:41 UTC] PHP Fatal error:  Uncaught mysqli_sql_exception: You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near 'title' at line 1 in /home/ufinz5tz1qnl/public_html/ndmic.com/api/blog_list.php:14
+Stack trace:
+#0 /home/ufinz5tz1qnl/public_html/ndmic.com/api/blog_list.php(14): mysqli->query()
+#1 {main}
+  thrown in /home/ufinz5tz1qnl/public_html/ndmic.com/api/blog_list.php on line 14
+[22-Mar-2026 17:20:12 UTC] PHP Warning:  Array to string conversion in /home/ufinz5tz1qnl/public_html/ndmic.com/api/blog_list.php on line 28
+[22-Mar-2026 17:20:12 UTC] PHP Warning:  Undefined variable $Array in /home/ufinz5tz1qnl/public_html/ndmic.com/api/blog_list.php on line 28
+[22-Mar-2026 17:20:35 UTC] PHP Warning:  Array to string conversion in /home/ufinz5tz1qnl/public_html/ndmic.com/api/blog_list.php on line 28
+[22-Mar-2026 17:20:35 UTC] PHP Warning:  Undefined variable $Array in /home/ufinz5tz1qnl/public_html/ndmic.com/api/blog_list.php on line 28
+[22-Mar-2026 17:21:31 UTC] PHP Warning:  Array to string conversion in /home/ufinz5tz1qnl/public_html/ndmic.com/api/blog_list.php on line 28
+[22-Mar-2026 17:21:31 UTC] PHP Warning:  Undefined variable $Array in /home/ufinz5tz1qnl/public_html/ndmic.com/api/blog_list.php on line 28
+[22-Mar-2026 17:37:22 UTC] PHP Deprecated:  mb_convert_encoding(): Passing null to parameter #1 ($string) of type array|string is deprecated in /home/ufinz5tz1qnl/public_html/ndmic.com/api/blogs_listss.php on line 22
+[22-Mar-2026 17:37:22 UTC] PHP Deprecated:  mb_convert_encoding(): Passing null to parameter #1 ($string) of type array|string is deprecated in /home/ufinz5tz1qnl/public_html/ndmic.com/api/blogs_listss.php on line 22
+[22-Mar-2026 17:37:22 UTC] PHP Deprecated:  mb_convert_encoding(): Passing null to parameter #1 ($string) of type array|string is deprecated in /home/ufinz5tz1qnl/public_html/ndmic.com/api/blogs_listss.php on line 22
+[22-Mar-2026 17:37:22 UTC] PHP Deprecated:  mb_convert_encoding(): Passing null to parameter #1 ($string) of type array|string is deprecated in /home/ufinz5tz1qnl/public_html/ndmic.com/api/blogs_listss.php on line 22
+[22-Mar-2026 17:37:22 UTC] PHP Deprecated:  mb_convert_encoding(): Passing null to parameter #1 ($string) of type array|string is deprecated in /home/ufinz5tz1qnl/public_html/ndmic.com/api/blogs_listss.php on line 22
+[22-Mar-2026 17:37:22 UTC] PHP Deprecated:  mb_convert_encoding(): Passing null to parameter #1 ($string) of type array|string is deprecated in /home/ufinz5tz1qnl/public_html/ndmic.com/api/blogs_listss.php on line 22
+[22-Mar-2026 17:37:22 UTC] PHP Deprecated:  mb_convert_encoding(): Passing null to parameter #1 ($string) of type array|string is deprecated in /home/ufinz5tz1qnl/public_html/ndmic.com/api/blogs_listss.php on line 22
+[22-Mar-2026 17:37:22 UTC] PHP Deprecated:  mb_convert_encoding(): Passing null to parameter #1 ($string) of type array|string is deprecated in /home/ufinz5tz1qnl/public_html/ndmic.com/api/blogs_listss.php on line 22
+[22-Mar-2026 17:37:22 UTC] PHP Deprecated:  mb_convert_encoding(): Passing null to parameter #1 ($string) of type array|string is deprecated in /home/ufinz5tz1qnl/public_html/ndmic.com/api/blogs_listss.php on line 22
+[22-Mar-2026 17:37:22 UTC] PHP Deprecated:  mb_convert_encoding(): Passing null to parameter #1 ($string) of type array|string is deprecated in /home/ufinz5tz1qnl/public_html/ndmic.com/api/blogs_listss.php on line 22
+[22-Mar-2026 17:37:22 UTC] PHP Deprecated:  mb_convert_encoding(): Passing null to parameter #1 ($string) of type array|string is deprecated in /home/ufinz5tz1qnl/public_html/ndmic.com/api/blogs_listss.php on line 22
+[22-Mar-2026 17:37:22 UTC] PHP Deprecated:  mb_convert_encoding(): Passing null to parameter #1 ($string) of type array|string is deprecated in /home/ufinz5tz1qnl/public_html/ndmic.com/api/blogs_listss.php on line 22
+[22-Mar-2026 17:37:22 UTC] PHP Deprecated:  mb_convert_encoding(): Passing null to parameter #1 ($string) of type array|string is deprecated in /home/ufinz5tz1qnl/public_html/ndmic.com/api/blogs_listss.php on line 22
+[22-Mar-2026 17:37:22 UTC] PHP Deprecated:  mb_convert_encoding(): Passing null to parameter #1 ($string) of type array|string is deprecated in /home/ufinz5tz1qnl/public_html/ndmic.com/api/blogs_listss.php on line 22
+[22-Mar-2026 17:37:22 UTC] PHP Deprecated:  mb_convert_encoding(): Passing null to parameter #1 ($string) of type array|string is deprecated in /home/ufinz5tz1qnl/public_html/ndmic.com/api/blogs_listss.php on line 22
+[22-Mar-2026 17:37:22 UTC] PHP Deprecated:  mb_convert_encoding(): Passing null to parameter #1 ($string) of type array|string is deprecated in /home/ufinz5tz1qnl/public_html/ndmic.com/api/blogs_listss.php on line 22
+[22-Mar-2026 17:37:22 UTC] PHP Deprecated:  mb_convert_encoding(): Passing null to parameter #1 ($string) of type array|string is deprecated in /home/ufinz5tz1qnl/public_html/ndmic.com/api/blogs_listss.php on line 22
+[22-Mar-2026 17:37:22 UTC] PHP Deprecated:  mb_convert_encoding(): Passing null to parameter #1 ($string) of type array|string is deprecated in /home/ufinz5tz1qnl/public_html/ndmic.com/api/blogs_listss.php on line 22
+[22-Mar-2026 17:37:22 UTC] PHP Deprecated:  mb_convert_encoding(): Passing null to parameter #1 ($string) of type array|string is deprecated in /home/ufinz5tz1qnl/public_html/ndmic.com/api/blogs_listss.php on line 22
+[22-Mar-2026 17:37:22 UTC] PHP Deprecated:  mb_convert_encoding(): Passing null to parameter #1 ($string) of type array|string is deprecated in /home/ufinz5tz1qnl/public_html/ndmic.com/api/blogs_listss.php on line 22
+[22-Mar-2026 17:37:22 UTC] PHP Deprecated:  mb_convert_encoding(): Passing null to parameter #1 ($string) of type array|string is deprecated in /home/ufinz5tz1qnl/public_html/ndmic.com/api/blogs_listss.php on line 22
+[22-Mar-2026 17:37:22 UTC] PHP Deprecated:  mb_convert_encoding(): Passing null to parameter #1 ($string) of type array|string is deprecated in /home/ufinz5tz1qnl/public_html/ndmic.com/api/blogs_listss.php on line 22
+[22-Mar-2026 17:37:22 UTC] PHP Deprecated:  mb_convert_encoding(): Passing null to parameter #1 ($string) of type array|string is deprecated in /home/ufinz5tz1qnl/public_html/ndmic.com/api/blogs_listss.php on line 22
+[22-Mar-2026 17:37:22 UTC] PHP Deprecated:  mb_convert_encoding(): Passing null to parameter #1 ($string) of type array|string is deprecated in /home/ufinz5tz1qnl/public_html/ndmic.com/api/blogs_listss.php on line 22
+[22-Mar-2026 17:37:22 UTC] PHP Deprecated:  mb_convert_encoding(): Passing null to parameter #1 ($string) of type array|string is deprecated in /home/ufinz5tz1qnl/public_html/ndmic.com/api/blogs_listss.php on line 22
+[22-Mar-2026 17:37:22 UTC] PHP Deprecated:  mb_convert_encoding(): Passing null to parameter #1 ($string) of type array|string is deprecated in /home/ufinz5tz1qnl/public_html/ndmic.com/api/blogs_listss.php on line 22
+[22-Mar-2026 17:37:22 UTC] PHP Deprecated:  mb_convert_encoding(): Passing null to parameter #1 ($string) of type array|string is deprecated in /home/ufinz5tz1qnl/public_html/ndmic.com/api/blogs_listss.php on line 22
+[22-Mar-2026 17:37:22 UTC] PHP Deprecated:  mb_convert_encoding(): Passing null to parameter #1 ($string) of type array|string is deprecated in /home/ufinz5tz1qnl/public_html/ndmic.com/api/blogs_listss.php on line 22
+[22-Mar-2026 17:37:22 UTC] PHP Deprecated:  mb_convert_encoding(): Passing null to parameter #1 ($string) of type array|string is deprecated in /home/ufinz5tz1qnl/public_html/ndmic.com/api/blogs_listss.php on line 22
+[22-Mar-2026 17:37:22 UTC] PHP Deprecated:  mb_convert_encoding(): Passing null to parameter #1 ($string) of type array|string is deprecated in /home/ufinz5tz1qnl/public_html/ndmic.com/api/blogs_listss.php on line 22
+[22-Mar-2026 17:37:22 UTC] PHP Deprecated:  mb_convert_encoding(): Passing null to parameter #1 ($string) of type array|string is deprecated in /home/ufinz5tz1qnl/public_html/ndmic.com/api/blogs_listss.php on line 22
+[22-Mar-2026 17:37:22 UTC] PHP Deprecated:  mb_convert_encoding(): Passing null to parameter #1 ($string) of type array|string is deprecated in /home/ufinz5tz1qnl/public_html/ndmic.com/api/blogs_listss.php on line 22
+[22-Mar-2026 17:37:22 UTC] PHP Deprecated:  mb_convert_encoding(): Passing null to parameter #1 ($string) of type array|string is deprecated in /home/ufinz5tz1qnl/public_html/ndmic.com/api/blogs_listss.php on line 22
+[22-Mar-2026 17:37:22 UTC] PHP Deprecated:  mb_convert_encoding(): Passing null to parameter #1 ($string) of type array|string is deprecated in /home/ufinz5tz1qnl/public_html/ndmic.com/api/blogs_listss.php on line 22
+[22-Mar-2026 17:37:22 UTC] PHP Deprecated:  mb_convert_encoding(): Passing null to parameter #1 ($string) of type array|string is deprecated in /home/ufinz5tz1qnl/public_html/ndmic.com/api/blogs_listss.php on line 22
+[22-Mar-2026 17:37:22 UTC] PHP Deprecated:  mb_convert_encoding(): Passing null to parameter #1 ($string) of type array|string is deprecated in /home/ufinz5tz1qnl/public_html/ndmic.com/api/blogs_listss.php on line 22
+[22-Mar-2026 17:37:22 UTC] PHP Deprecated:  mb_convert_encoding(): Passing null to parameter #1 ($string) of type array|string is deprecated in /home/ufinz5tz1qnl/public_html/ndmic.com/api/blogs_listss.php on line 22
+[22-Mar-2026 17:37:22 UTC] PHP Deprecated:  mb_convert_encoding(): Passing null to parameter #1 ($string) of type array|string is deprecated in /home/ufinz5tz1qnl/public_html/ndmic.com/api/blogs_listss.php on line 22
+[22-Mar-2026 17:37:22 UTC] PHP Deprecated:  mb_convert_encoding(): Passing null to parameter #1 ($string) of type array|string is deprecated in /home/ufinz5tz1qnl/public_html/ndmic.com/api/blogs_listss.php on line 22
+[22-Mar-2026 17:37:22 UTC] PHP Deprecated:  mb_convert_encoding(): Passing null to parameter #1 ($string) of type array|string is deprecated in /home/ufinz5tz1qnl/public_html/ndmic.com/api/blogs_listss.php on line 22
+[22-Mar-2026 17:37:22 UTC] PHP Deprecated:  mb_convert_encoding(): Passing null to parameter #1 ($string) of type array|string is deprecated in /home/ufinz5tz1qnl/public_html/ndmic.com/api/blogs_listss.php on line 22
+[22-Mar-2026 17:37:22 UTC] PHP Deprecated:  mb_convert_encoding(): Passing null to parameter #1 ($string) of type array|string is deprecated in /home/ufinz5tz1qnl/public_html/ndmic.com/api/blogs_listss.php on line 22
+[22-Mar-2026 17:37:22 UTC] PHP Deprecated:  mb_convert_encoding(): Passing null to parameter #1 ($string) of type array|string is deprecated in /home/ufinz5tz1qnl/public_html/ndmic.com/api/blogs_listss.php on line 22
+[22-Mar-2026 17:37:22 UTC] PHP Deprecated:  mb_convert_encoding(): Passing null to parameter #1 ($string) of type array|string is deprecated in /home/ufinz5tz1qnl/public_html/ndmic.com/api/blogs_listss.php on line 22
+[22-Mar-2026 17:37:22 UTC] PHP Deprecated:  mb_convert_encoding(): Passing null to parameter #1 ($string) of type array|string is deprecated in /home/ufinz5tz1qnl/public_html/ndmic.com/api/blogs_listss.php on line 22
+[22-Mar-2026 17:37:22 UTC] PHP Deprecated:  mb_convert_encoding(): Passing null to parameter #1 ($string) of type array|string is deprecated in /home/ufinz5tz1qnl/public_html/ndmic.com/api/blogs_listss.php on line 22
+[22-Mar-2026 17:37:22 UTC] PHP Deprecated:  mb_convert_encoding(): Passing null to parameter #1 ($string) of type array|string is deprecated in /home/ufinz5tz1qnl/public_html/ndmic.com/api/blogs_listss.php on line 22
+[22-Mar-2026 17:37:22 UTC] PHP Deprecated:  mb_convert_encoding(): Passing null to parameter #1 ($string) of type array|string is deprecated in /home/ufinz5tz1qnl/public_html/ndmic.com/api/blogs_listss.php on line 22
+[22-Mar-2026 17:37:22 UTC] PHP Deprecated:  mb_convert_encoding(): Passing null to parameter #1 ($string) of type array|string is deprecated in /home/ufinz5tz1qnl/public_html/ndmic.com/api/blogs_listss.php on line 22
+[22-Mar-2026 17:37:22 UTC] PHP Deprecated:  mb_convert_encoding(): Passing null to parameter #1 ($string) of type array|string is deprecated in /home/ufinz5tz1qnl/public_html/ndmic.com/api/blogs_listss.php on line 22
+[22-Mar-2026 17:37:22 UTC] PHP Deprecated:  mb_convert_encoding(): Passing null to parameter #1 ($string) of type array|string is deprecated in /home/ufinz5tz1qnl/public_html/ndmic.com/api/blogs_listss.php on line 22
+[22-Mar-2026 17:37:22 UTC] PHP Deprecated:  mb_convert_encoding(): Passing null to parameter #1 ($string) of type array|string is deprecated in /home/ufinz5tz1qnl/public_html/ndmic.com/api/blogs_listss.php on line 22
+[22-Mar-2026 17:37:22 UTC] PHP Deprecated:  mb_convert_encoding(): Passing null to parameter #1 ($string) of type array|string is deprecated in /home/ufinz5tz1qnl/public_html/ndmic.com/api/blogs_listss.php on line 22
+[22-Mar-2026 17:37:22 UTC] PHP Deprecated:  mb_convert_encoding(): Passing null to parameter #1 ($string) of type array|string is deprecated in /home/ufinz5tz1qnl/public_html/ndmic.com/api/blogs_listss.php on line 22
+[22-Mar-2026 17:37:22 UTC] PHP Deprecated:  mb_convert_encoding(): Passing null to parameter #1 ($string) of type array|string is deprecated in /home/ufinz5tz1qnl/public_html/ndmic.com/api/blogs_listss.php on line 22
+[22-Mar-2026 17:37:22 UTC] PHP Deprecated:  mb_convert_encoding(): Passing null to parameter #1 ($string) of type array|string is deprecated in /home/ufinz5tz1qnl/public_html/ndmic.com/api/blogs_listss.php on line 22
+[22-Mar-2026 17:37:22 UTC] PHP Deprecated:  mb_convert_encoding(): Passing null to parameter #1 ($string) of type array|string is deprecated in /home/ufinz5tz1qnl/public_html/ndmic.com/api/blogs_listss.php on line 22
+[22-Mar-2026 17:37:22 UTC] PHP Deprecated:  mb_convert_encoding(): Passing null to parameter #1 ($string) of type array|string is deprecated in /home/ufinz5tz1qnl/public_html/ndmic.com/api/blogs_listss.php on line 22
+[22-Mar-2026 17:37:22 UTC] PHP Deprecated:  mb_convert_encoding(): Passing null to parameter #1 ($string) of type array|string is deprecated in /home/ufinz5tz1qnl/public_html/ndmic.com/api/blogs_listss.php on line 22
+[22-Mar-2026 17:37:22 UTC] PHP Deprecated:  mb_convert_encoding(): Passing null to parameter #1 ($string) of type array|string is deprecated in /home/ufinz5tz1qnl/public_html/ndmic.com/api/blogs_listss.php on line 22
+[22-Mar-2026 17:37:22 UTC] PHP Deprecated:  mb_convert_encoding(): Passing null to parameter #1 ($string) of type array|string is deprecated in /home/ufinz5tz1qnl/public_html/ndmic.com/api/blogs_listss.php on line 22
+[22-Mar-2026 17:37:22 UTC] PHP Deprecated:  mb_convert_encoding(): Passing null to parameter #1 ($string) of type array|string is deprecated in /home/ufinz5tz1qnl/public_html/ndmic.com/api/blogs_listss.php on line 22
+[22-Mar-2026 17:37:22 UTC] PHP Deprecated:  mb_convert_encoding(): Passing null to parameter #1 ($string) of type array|string is deprecated in /home/ufinz5tz1qnl/public_html/ndmic.com/api/blogs_listss.php on line 22
+[22-Mar-2026 17:37:22 UTC] PHP Deprecated:  mb_convert_encoding(): Passing null to parameter #1 ($string) of type array|string is deprecated in /home/ufinz5tz1qnl/public_html/ndmic.com/api/blogs_listss.php on line 22
+[22-Mar-2026 17:37:22 UTC] PHP Deprecated:  mb_convert_encoding(): Passing null to parameter #1 ($string) of type array|string is deprecated in /home/ufinz5tz1qnl/public_html/ndmic.com/api/blogs_listss.php on line 22
+[22-Mar-2026 17:37:22 UTC] PHP Deprecated:  mb_convert_encoding(): Passing null to parameter #1 ($string) of type array|string is deprecated in /home/ufinz5tz1qnl/public_html/ndmic.com/api/blogs_listss.php on line 22
+[22-Mar-2026 17:37:22 UTC] PHP Deprecated:  mb_convert_encoding(): Passing null to parameter #1 ($string) of type array|string is deprecated in /home/ufinz5tz1qnl/public_html/ndmic.com/api/blogs_listss.php on line 22
+[22-Mar-2026 17:37:22 UTC] PHP Deprecated:  mb_convert_encoding(): Passing null to parameter #1 ($string) of type array|string is deprecated in /home/ufinz5tz1qnl/public_html/ndmic.com/api/blogs_listss.php on line 22
+[22-Mar-2026 17:37:22 UTC] PHP Deprecated:  mb_convert_encoding(): Passing null to parameter #1 ($string) of type array|string is deprecated in /home/ufinz5tz1qnl/public_html/ndmic.com/api/blogs_listss.php on line 22
+[22-Mar-2026 17:37:22 UTC] PHP Deprecated:  mb_convert_encoding(): Passing null to parameter #1 ($string) of type array|string is deprecated in /home/ufinz5tz1qnl/public_html/ndmic.com/api/blogs_listss.php on line 22
+[22-Mar-2026 17:37:22 UTC] PHP Deprecated:  mb_convert_encoding(): Passing null to parameter #1 ($string) of type array|string is deprecated in /home/ufinz5tz1qnl/public_html/ndmic.com/api/blogs_listss.php on line 22
+[22-Mar-2026 17:37:22 UTC] PHP Deprecated:  mb_convert_encoding(): Passing null to parameter #1 ($string) of type array|string is deprecated in /home/ufinz5tz1qnl/public_html/ndmic.com/api/blogs_listss.php on line 22
+[22-Mar-2026 17:37:22 UTC] PHP Deprecated:  mb_convert_encoding(): Passing null to parameter #1 ($string) of type array|string is deprecated in /home/ufinz5tz1qnl/public_html/ndmic.com/api/blogs_listss.php on line 22
+[22-Mar-2026 17:37:22 UTC] PHP Deprecated:  mb_convert_encoding(): Passing null to parameter #1 ($string) of type array|string is deprecated in /home/ufinz5tz1qnl/public_html/ndmic.com/api/blogs_listss.php on line 22
+[22-Mar-2026 17:37:22 UTC] PHP Deprecated:  mb_convert_encoding(): Passing null to parameter #1 ($string) of type array|string is deprecated in /home/ufinz5tz1qnl/public_html/ndmic.com/api/blogs_listss.php on line 22
+[22-Mar-2026 17:37:22 UTC] PHP Deprecated:  mb_convert_encoding(): Passing null to parameter #1 ($string) of type array|string is deprecated in /home/ufinz5tz1qnl/public_html/ndmic.com/api/blogs_listss.php on line 22
+[22-Mar-2026 17:37:22 UTC] PHP Deprecated:  mb_convert_encoding(): Passing null to parameter #1 ($string) of type array|string is deprecated in /home/ufinz5tz1qnl/public_html/ndmic.com/api/blogs_listss.php on line 22
+[22-Mar-2026 17:37:22 UTC] PHP Deprecated:  mb_convert_encoding(): Passing null to parameter #1 ($string) of type array|string is deprecated in /home/ufinz5tz1qnl/public_html/ndmic.com/api/blogs_listss.php on line 22
+[22-Mar-2026 17:37:22 UTC] PHP Deprecated:  mb_convert_encoding(): Passing null to parameter #1 ($string) of type array|string is deprecated in /home/ufinz5tz1qnl/public_html/ndmic.com/api/blogs_listss.php on line 22
+[22-Mar-2026 17:37:22 UTC] PHP Deprecated:  mb_convert_encoding(): Passing null to parameter #1 ($string) of type array|string is deprecated in /home/ufinz5tz1qnl/public_html/ndmic.com/api/blogs_listss.php on line 22
+[22-Mar-2026 17:37:22 UTC] PHP Deprecated:  mb_convert_encoding(): Passing null to parameter #1 ($string) of type array|string is deprecated in /home/ufinz5tz1qnl/public_html/ndmic.com/api/blogs_listss.php on line 22
+[22-Mar-2026 17:37:22 UTC] PHP Deprecated:  mb_convert_encoding(): Passing null to parameter #1 ($string) of type array|string is deprecated in /home/ufinz5tz1qnl/public_html/ndmic.com/api/blogs_listss.php on line 22
+[22-Mar-2026 17:37:22 UTC] PHP Deprecated:  mb_convert_encoding(): Passing null to parameter #1 ($string) of type array|string is deprecated in /home/ufinz5tz1qnl/public_html/ndmic.com/api/blogs_listss.php on line 22
+[22-Mar-2026 17:37:22 UTC] PHP Deprecated:  mb_convert_encoding(): Passing null to parameter #1 ($string) of type array|string is deprecated in /home/ufinz5tz1qnl/public_html/ndmic.com/api/blogs_listss.php on line 22
+[22-Mar-2026 17:37:22 UTC] PHP Deprecated:  mb_convert_encoding(): Passing null to parameter #1 ($string) of type array|string is deprecated in /home/ufinz5tz1qnl/public_html/ndmic.com/api/blogs_listss.php on line 22
+[22-Mar-2026 17:37:22 UTC] PHP Deprecated:  mb_convert_encoding(): Passing null to parameter #1 ($string) of type array|string is deprecated in /home/ufinz5tz1qnl/public_html/ndmic.com/api/blogs_listss.php on line 22
+[22-Mar-2026 17:37:22 UTC] PHP Deprecated:  mb_convert_encoding(): Passing null to parameter #1 ($string) of type array|string is deprecated in /home/ufinz5tz1qnl/public_html/ndmic.com/api/blogs_listss.php on line 22
+[22-Mar-2026 17:37:22 UTC] PHP Deprecated:  mb_convert_encoding(): Passing null to parameter #1 ($string) of type array|string is deprecated in /home/ufinz5tz1qnl/public_html/ndmic.com/api/blogs_listss.php on line 22
+[22-Mar-2026 17:37:22 UTC] PHP Deprecated:  mb_convert_encoding(): Passing null to parameter #1 ($string) of type array|string is deprecated in /home/ufinz5tz1qnl/public_html/ndmic.com/api/blogs_listss.php on line 22
+[22-Mar-2026 17:37:22 UTC] PHP Deprecated:  mb_convert_encoding(): Passing null to parameter #1 ($string) of type array|string is deprecated in /home/ufinz5tz1qnl/public_html/ndmic.com/api/blogs_listss.php on line 22
+[22-Mar-2026 17:37:22 UTC] PHP Deprecated:  mb_convert_encoding(): Passing null to parameter #1 ($string) of type array|string is deprecated in /home/ufinz5tz1qnl/public_html/ndmic.com/api/blogs_listss.php on line 22
+[22-Mar-2026 17:37:22 UTC] PHP Deprecated:  mb_convert_encoding(): Passing null to parameter #1 ($string) of type array|string is deprecated in /home/ufinz5tz1qnl/public_html/ndmic.com/api/blogs_listss.php on line 22
+[22-Mar-2026 17:37:22 UTC] PHP Deprecated:  mb_convert_encoding(): Passing null to parameter #1 ($string) of type array|string is deprecated in /home/ufinz5tz1qnl/public_html/ndmic.com/api/blogs_listss.php on line 22
+[22-Mar-2026 17:37:22 UTC] PHP Deprecated:  mb_convert_encoding(): Passing null to parameter #1 ($string) of type array|string is deprecated in /home/ufinz5tz1qnl/public_html/ndmic.com/api/blogs_listss.php on line 22
+[22-Mar-2026 17:37:22 UTC] PHP Deprecated:  mb_convert_encoding(): Passing null to parameter #1 ($string) of type array|string is deprecated in /home/ufinz5tz1qnl/public_html/ndmic.com/api/blogs_listss.php on line 22
+[22-Mar-2026 17:37:22 UTC] PHP Deprecated:  mb_convert_encoding(): Passing null to parameter #1 ($string) of type array|string is deprecated in /home/ufinz5tz1qnl/public_html/ndmic.com/api/blogs_listss.php on line 22
+[22-Mar-2026 17:37:22 UTC] PHP Deprecated:  mb_convert_encoding(): Passing null to parameter #1 ($string) of type array|string is deprecated in /home/ufinz5tz1qnl/public_html/ndmic.com/api/blogs_listss.php on line 22
+[10-Apr-2026 15:37:28 UTC] PHP Parse error:  Unclosed '{' on line 21 in /home/ufinz5tz1qnl/public_html/ndmic.com/api/blogs_list.php on line 26
+[10-Apr-2026 15:37:32 UTC] PHP Parse error:  Unclosed '{' on line 21 in /home/ufinz5tz1qnl/public_html/ndmic.com/api/blogs_list.php on line 26
+[12-Apr-2026 18:46:54 UTC] PHP Fatal error:  Uncaught mysqli_sql_exception: Unknown column 'password' in 'SELECT' in /home/ufinz5tz1qnl/public_html/ndmic.com/api/login.php:31
+Stack trace:
+#0 /home/ufinz5tz1qnl/public_html/ndmic.com/api/login.php(31): mysqli->prepare()
+#1 {main}
+  thrown in /home/ufinz5tz1qnl/public_html/ndmic.com/api/login.php on line 31
