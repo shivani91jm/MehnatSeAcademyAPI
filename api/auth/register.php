@@ -22,7 +22,7 @@ require_once "../db.php";
 // ==========================================
 
 // IMPORTANT: Login API में भी यही secret रखें।
-$JWT_SECRET = "CHANGE_THIS_TO_A_LONG_RANDOM_SECRET_KEY_123456";
+$JWT_SECRET = (getenv("MEHNATSE_JWT_SECRET") ?: "");
 
 // ==========================================
 // REQUEST DATA
