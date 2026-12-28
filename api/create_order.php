@@ -49,8 +49,8 @@ $total = $price + $gst;
 
 $amount = (int) round($total * 100);
 
-$key_id = "rzp_test_TZbEQ9ojyZ6So8";
-$key_secret = "YuDYsPm2FoNZ7UwhyHzsZeV0";
+$key_id = (getenv("RAZORPAY_KEY_ID") ?: "");
+$key_secret = (getenv("RAZORPAY_KEY_SECRET") ?: "");
 
 $orderData = [
     "amount" => $amount,

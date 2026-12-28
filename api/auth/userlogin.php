@@ -52,7 +52,7 @@ require_once __DIR__ . "/../db.php";
 
 // IMPORTANT: Replace this placeholder with a long,
 // random secret stored securely on the server.
-$JWT_SECRET = "CHANGE_THIS_TO_A_LONG_RANDOM_SECRET_KEY_123456";
+$JWT_SECRET = (getenv("MEHNATSE_JWT_SECRET") ?: "");
 
 // ==================================================
 // READ REQUEST DATA

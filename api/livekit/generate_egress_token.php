@@ -18,8 +18,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'OPTIONS') {
     exit;
 }
 
-$apiKey = "APIhfnENMTyh8r4";
-$apiSecret = "gjwwNbvmLMOtNjRz8vEB3GFIFU44KwutexLX38xZg8U";
+$apiKey = (getenv("LIVEKIT_API_KEY") ?: "");
+$apiSecret = (getenv("LIVEKIT_API_SECRET") ?: "");
 
 
 
