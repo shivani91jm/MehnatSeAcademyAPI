@@ -9,15 +9,15 @@ static class IntegrationEndpoints
 {
     public static void Map(WebApplication app, IConfiguration config, IHttpClientFactory clients)
     {
-        app.MapPost("/api/create_order.php", (Delegate)(HttpContext c => CreateOrder(c,config,clients)));
-        app.MapPost("/api/course/payment_status.php", (Delegate)(HttpContext c => VerifyPayment(c,config,clients)));
-        app.MapPost("/api/course/verify_payment.php", (Delegate)(HttpContext c => VerifyPayment(c,config,clients)));
-        app.MapPost("/api/course/create_bulk_order.php", (Delegate)(HttpContext c => CreateBulkOrder(c,config,clients)));
-        app.MapPost("/api/course/bulk_payment_status.php", (Delegate)(HttpContext c => VerifyBulk(c,config,clients)));
-        app.MapPost("/api/livekit/token.php", (Delegate)(HttpContext c => LiveKitToken(c,config)));
-        app.MapPost("/api/livekit/generate_egress_token.php", (Delegate)(HttpContext c => EgressToken(c,config)));
-        app.MapPost("/api/livekit/start_egress.php", (Delegate)(HttpContext c => StartEgress(c,config,clients)));
-        app.MapPost("/api/livekit/stop_egress.php", (Delegate)(HttpContext c => StopEgress(c,config,clients)));
+        app.MapPost("/api/create_order.php", (Func<HttpContext, Task<IResult>>)(c => CreateOrder(c,config,clients)));
+        app.MapPost("/api/course/payment_status.php", (Func<HttpContext, Task<IResult>>)(c => VerifyPayment(c,config,clients)));
+        app.MapPost("/api/course/verify_payment.php", (Func<HttpContext, Task<IResult>>)(c => VerifyPayment(c,config,clients)));
+        app.MapPost("/api/course/create_bulk_order.php", (Func<HttpContext, Task<IResult>>)(c => CreateBulkOrder(c,config,clients)));
+        app.MapPost("/api/course/bulk_payment_status.php", (Func<HttpContext, Task<IResult>>)(c => VerifyBulk(c,config,clients)));
+        app.MapPost("/api/livekit/token.php", (Func<HttpContext, Task<IResult>>)(c => LiveKitToken(c,config)));
+        app.MapPost("/api/livekit/generate_egress_token.php", (Func<HttpContext, IResult>)(c => EgressToken(c,config)));
+        app.MapPost("/api/livekit/start_egress.php", (Func<HttpContext, Task<IResult>>)(c => StartEgress(c,config,clients)));
+        app.MapPost("/api/livekit/stop_egress.php", (Func<HttpContext, Task<IResult>>)(c => StopEgress(c,config,clients)));
     }
 
     private static string Required(IConfiguration c,string key,string env)
