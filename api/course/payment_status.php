@@ -64,8 +64,8 @@ if (
 // 2. Load Razorpay credentials
 // ----------------------------------
 
-$key_id = getenv("RAZORPAY_KEY_ID") ?: "";
-$key_secret = getenv("RAZORPAY_KEY_SECRET") ?: "";
+$key_id = getenv("RAZORPAY_KEY_ID") ?: "rzp_test_TZbEQ9ojyZ6So8";
+$key_secret = getenv("RAZORPAY_KEY_SECRET") ?: "jI52LQ3Y6kjPE6xSi0wqa3qX";
 
 if (
     $key_id === "" ||
