@@ -464,6 +464,7 @@ $lecture_sql = "
         l.id,
         l.title,
         l.video_url,
+        l.pdf_url,
         l.duration,
 
         COALESCE(lp.completed, 0) AS completed,
@@ -542,6 +543,7 @@ $lecture_sql = "
     "title" => $lecture['title'],
 
     "video_url" => $lecture['video_url'],
+    "pdf_url" => $lecture['pdf_url'] ?? null,
 
     "recording_id" => $lecture['recording_id'],
     "egress_id" => $lecture['egress_id'],
